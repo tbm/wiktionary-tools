@@ -32,3 +32,6 @@ include = ["kamusi*"]
 
 [tool.pylint.basic]
 no-docstring-rgx = "^(_|test_|Test)"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
