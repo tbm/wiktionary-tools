@@ -63,7 +63,9 @@ def parse_item(template: mwparserfromhell.nodes.Template) -> TranslationItem:
     genders, extra = [], {}
     i = 3
     while template.has(str(i)):
-        genders.append(str(template.get(str(i)).value).strip())
+        value = str(template.get(str(i)).value).strip()
+        if value:
+            genders.append(value)
         i += 1
     for p in template.params:
         key = str(p.name).strip()

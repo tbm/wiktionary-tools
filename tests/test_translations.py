@@ -68,6 +68,18 @@ class TestParseItem:
     def test_no_gender(self):
         assert not parse_item(template("{{t|az|dodekaedr}}")).genders
 
+    @pytest.mark.parametrize(
+        "wikitext, expected",
+        [
+            ("{{t|nb|sporveg||m}}", ["m"]),
+            ("{{t|nb|x|}}", []),
+            ("{{t|nb|x|m|}}", ["m"]),
+            ("{{t|nb|x||tr=y}}", []),
+        ],
+    )
+    def test_genders_ignore_empty_slots(self, wikitext, expected):
+        assert parse_item(template(wikitext)).genders == expected
+
     def test_transliteration(self):
         item = parse_item(template("{{t+|cmn|正十二面體|tr=zhèngshí'èr miàntǐ}}"))
         assert item.tr == "zhèngshí'èr miàntǐ"
