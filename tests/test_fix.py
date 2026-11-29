@@ -8,10 +8,15 @@ Tests for kamusi.fix functions
 
 from pathlib import Path
 
+import pytest
+
 import kamusi.fix
 from kamusi.fix import fix_lang_code
 
 DATA = Path(__file__).parent / "data"
+TEMPLATES = sorted(
+    set(kamusi.fix.LANGCODE_TEMPLATES) - set(kamusi.fix.LANGCODE_TEMPLATES_IGNORE)
+)
 
 
 def test_fix_lang_code():
@@ -65,16 +70,14 @@ def test_fix_lang_code_ety_id_change():
     assert fix_lang_code(before, "sw") == after
 
 
-def test_fix_lang_code_all():
+@pytest.mark.parametrize("template", TEMPLATES)
+def test_fix_lang_code_all(template):
     """
     Test fix_lang_code(): test all templates
     """
-    for templ in kamusi.fix.LANGCODE_TEMPLATES:
-        if templ in kamusi.fix.LANGCODE_TEMPLATES_IGNORE:
-            continue
-        before = "{{" + templ + "|de|...}}"
-        after = "{{" + templ + "|sw|...}}"
-        assert fix_lang_code(before, "sw") == after
+    before = "{{" + template + "|de|...}}"
+    after = "{{" + template + "|sw|...}}"
+    assert fix_lang_code(before, "sw") == after
 
 
 def test_fix_lang_code_whitespace():
