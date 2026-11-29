@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """
-Various fixes
+Fix lang code
 """
 
 __license__ = "GPL-3.0-or-later"

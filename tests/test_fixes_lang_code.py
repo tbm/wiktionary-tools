@@ -3,19 +3,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """
-Tests for kamusi.fix functions
+Tests for kamusi.fixes functions
 """
 
 from pathlib import Path
 
 import pytest
 
-import kamusi.fix
-from kamusi.fix import fix_lang_code
+from kamusi.fixes import fix_lang_code
+import kamusi.fixes.lang_code
 
 DATA = Path(__file__).parent / "data"
 TEMPLATES = sorted(
-    set(kamusi.fix.LANGCODE_TEMPLATES) - set(kamusi.fix.LANGCODE_TEMPLATES_IGNORE)
+    set(kamusi.fixes.lang_code.LANGCODE_TEMPLATES)
+    - set(kamusi.fixes.lang_code.LANGCODE_TEMPLATES_IGNORE)
 )
 
 
