@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 # Copyright (C) 2026  Martin Michlmayr <tbm@cyrius.com>
 # License: GNU General Public License (GPL), version 3 or above
 # SPDX-License-Identifier: GPL-3.0-or-later
