@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kamusi"
+version = "0.0.1"
+description = "Library for comparing cross-language Wiktionary data"
+license = "GPL-3.0-or-later"
+license-files = ["COPYING"]
+dependencies = [
+  "requests",
+  "click",
+  "mediawiki_langcodes>=0.2.5",
+  "mwparserfromhell",
+  "mwxml>=0.3.8",
+  "pywikibot",
+]
+
+[[project.authors]]
+name = "Martin Michlmayr"
+email = "tbm@cyrius.com"
+
+[project.urls]
+Homepage = "https://github.com/tbm/wiktionary-tools"
+
+[tool.setuptools.packages.find]
+include = ["kamusi*"]
+
+[tool.pylint.basic]
+no-docstring-rgx = "^(_|test_|Test)"
