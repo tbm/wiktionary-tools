@@ -24,6 +24,9 @@ email = "tbm@cyrius.com"
 [project.urls]
 Homepage = "https://github.com/tbm/wiktionary-tools"
 
+[project.optional-dependencies]
+dev = ["pytest", "pylint"]
+
 [tool.setuptools.packages.find]
 include = ["kamusi*"]
 
