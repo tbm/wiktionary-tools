@@ -3,56 +3,19 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """
-Functions related to translations
+Functions related to parsing
 """
 
-from dataclasses import dataclass, field
 import re
 
 import mwparserfromhell
+
+from .models import TranslationBox, TranslationItem, TranslationLine
 
 T_TEMPLATES = {"t", "t+", "t-", "t+check", "t-check", "tt", "tt+"}
 BOX_OPEN = ("{{trans-top", "{{checktrans-top")
 BOX_CLOSE = "{{trans-bottom"
 LINE_RE = re.compile(r"^(?P<bullets>[*:]+)\s*(?P<lang>[^:{]+?)\s*:\s*(?P<rest>.*)$")
-
-
-@dataclass
-class TranslationItem:
-    """
-    Data class for one translation item
-    """
-
-    lang_code: str
-    term: str
-    template: str  # "t", "t+", ...
-    genders: list[str] = field(default_factory=list)
-    tr: str | None = None  # transliteration
-    alt: str | None = None
-    extra: dict[str, str] = field(default_factory=dict)  # sc, lit, ts, id, ...
-
-
-@dataclass
-class TranslationLine:
-    """
-    Data class for one translation line, consisting of translation items
-    """
-
-    language: str  # "Armenian", "Mandarin"
-    level: int  # 1 for "*", 2 for "*:"
-    parent: str | None  # "Chinese" for Mandarin
-    items: list[TranslationItem]
-    raw: str
-
-
-@dataclass
-class TranslationBox:
-    """
-    Data class for one translation box, consisting of translation lines
-    """
-
-    gloss: str | None
-    lines: list[TranslationLine]
 
 
 def parse_item(template: mwparserfromhell.nodes.Template) -> TranslationItem:
