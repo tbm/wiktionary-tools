@@ -129,7 +129,7 @@ def test_fix_lang_code_comment():
 
 def test_fix_lang_code_comment_with_lang_code():
     """
-    Test fix_lang_code(): test for comment containg old lang code in value
+    Test fix_lang_code(): test for comment containing old lang code in value
     """
     before = "{{col|da<!--lang code da here-->\n|foo\n|bar\n}}"
     after = "{{col|de<!--lang code da here-->\n|foo\n|bar\n}}"
