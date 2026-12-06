@@ -8,11 +8,16 @@ Tests for kamusi.fixes.templates functions
 
 from pathlib import Path
 
-from kamusi.fixes.templates import convert_inline_params
+import pytest
+
+from kamusi.fixes.templates import convert_inline_params, convert_prefix_to_affix
 
 DATA = Path(__file__).parent / "data" / "fixes" / "templates"
 
 
+# ----------------------------------------------------------------
+# convert_inline_params()
+# ----------------------------------------------------------------
 class TestConvertInlineParams:  # pylint: disable=too-many-public-methods
     def test_convert_inline_params_basic(self):
         """
@@ -181,3 +186,33 @@ class TestConvertInlineParams:  # pylint: disable=too-many-public-methods
             before = path.read_text(encoding="utf-8")
             after = (test_dir / "after" / path.stem).read_text(encoding="utf-8")
             assert convert_inline_params(before) == after
+
+
+# ----------------------------------------------------------------
+# convert_prefix_to_affix()
+# ----------------------------------------------------------------
+class TestConvertPrefixToAffix:
+
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            ("{{prefix|sw|u|pana}}", "{{affix|sw|u-|pana}}"),
+            ("{{prefix|sw|ki|soma|t2=to read}}", "{{affix|sw|ki-|soma|t2=to read}}"),
+            ("{{prefix|en|un|happy}}", "{{affix|en|un-|happy}}"),
+        ],
+    )
+    def test_convert_prefix_to_affix_basic(self, before, after):
+        """
+        Basic test of convert_prefix_to_affix()
+        """
+        assert convert_prefix_to_affix(before) == after
+
+    @pytest.mark.parametrize(
+        "text",
+        ["{{suffix|en|do|er}}", "no templates here"],
+    )
+    def test_convert_prefix_to_affix_dont_touch_other_templates(self, text):
+        """
+        Ensure other templates are untouched
+        """
+        assert convert_prefix_to_affix(text) == text
