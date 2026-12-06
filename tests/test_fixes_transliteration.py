@@ -1,0 +1,45 @@
+# Copyright (C) 2026  Martin Michlmayr <tbm@cyrius.com>
+# License: GNU General Public License (GPL), version 3 or above
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"""
+Tests for kamusi.fixes.transliteration functions
+"""
+
+import pytest
+
+from kamusi.fixes.transliteration import fix_tr_to_t
+
+
+# ----------------------------------------------------------------
+# fix_tr_to_t()
+# ----------------------------------------------------------------
+class TestFixTrToT:
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            (
+                "{{prefix|nb|riks-|mål|tr1=national|tr2=language}}",
+                "{{prefix|nb|riks-|mål|t1=national|t2=language}}",
+            ),
+            ("{{prefix|ki|rĩ|tr1=class 5|-rĩa}}", "{{prefix|ki|rĩ|t1=class 5|-rĩa}}"),
+            (
+                "From {{prefix|io|pos|tr1=after|dineo|tr2=dinner}}.",
+                "From {{prefix|io|pos|t1=after|dineo|t2=dinner}}.",
+            ),
+            # real transliterations are untouched
+            (
+                "{{prefix|ja|最|長|tr1=sai|t1=most|tr2=chō|t2=leader}}",
+                "{{prefix|ja|最|長|tr1=sai|t1=most|tr2=chō|t2=leader}}",
+            ),
+            (
+                "From {{prefix|yi|ל|tr1=le|כּבֿוד|tr2=koved}}.",
+                "From {{prefix|yi|ל|tr1=le|כּבֿוד|tr2=koved}}.",
+            ),
+        ],
+    )
+    def test_fix_tr_to_t(self, before, after):
+        """
+        Test fix_tr_to_t()
+        """
+        assert fix_tr_to_t(before) == after
