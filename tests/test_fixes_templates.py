@@ -276,9 +276,20 @@ class TestConvertPrefixToAffix:
     @pytest.mark.parametrize(
         "before, after",
         [
+            ("{{ prefix |en|un|do}}", "{{ affix |en|un-|do}}"),
+            ("{{pre |en|un|do}}", "{{affix |en|un-|do}}"),
+            ("{{ pre|en|un|do}}", "{{ affix|en|un-|do}}"),
+        ],
+    )
+    def test_whitespace_preserved_template_name(self, before, after):
+        assert convert_prefix_to_affix(before) == after
+
+    @pytest.mark.parametrize(
+        "before, after",
+        [
             ("{{prefix|en| un |do}}", "{{affix|en| un- |do}}"),
             ("{{prefix|en|un|do|alt1 = un}}", "{{affix|en|un-|do|alt1 = un-}}"),
         ],
     )
-    def test_whitespace_preserved(self, before, after):
+    def test_whitespace_preserved_param(self, before, after):
         assert convert_prefix_to_affix(before) == after

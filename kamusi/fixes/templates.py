@@ -118,6 +118,15 @@ def _add_hyphen(param):
         param.value = raw.replace(text, text + "-", 1)
 
 
+def _rename_template(template, new_name):
+    """
+    Rename a template, preserving whitespace around its name.
+    """
+    raw = str(template.name)
+    old = raw.strip()
+    template.name = raw.replace(old, new_name, 1)
+
+
 def convert_prefix_to_affix(text):
     """
     Convert "prefix" templates to "affix", which requires adding the
@@ -127,8 +136,7 @@ def convert_prefix_to_affix(text):
 
     for template in wikicode.filter_templates():
         if template.name.matches(("pre", "prefix")):
-            # Change the template name
-            template.name = "affix"
+            _rename_template(template, "affix")
 
             if template.has(2):
                 _add_hyphen(template.get(2))
