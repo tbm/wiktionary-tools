@@ -128,6 +128,8 @@ def _rename_template(template, new_name):
 
 
 PREFIX_RENAMES = {"pre": "af", "prefix": "affix"}
+# Params that display the first term, so they need the hyphen too
+FIRST_TERM_DISPLAY_PARAMS = ("alt1", "tr1")
 
 
 def convert_prefix_to_affix(text):
@@ -147,7 +149,8 @@ def convert_prefix_to_affix(text):
         if template.has(2):
             _add_hyphen(template.get(2))
 
-        if template.has("alt1"):
-            _add_hyphen(template.get("alt1"))
+        for param_name in FIRST_TERM_DISPLAY_PARAMS:
+            if template.has(param_name):
+                _add_hyphen(template.get(param_name))
 
     return str(wikicode)

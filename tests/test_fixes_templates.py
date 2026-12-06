@@ -263,6 +263,25 @@ class TestConvertPrefixToAffix:
     @pytest.mark.parametrize(
         "before, after",
         [
+            (
+                "From {{prefix|yi|ל|tr1=le|כּבֿוד|tr2=koved}}.",
+                "From {{affix|yi|ל-|tr1=le-|כּבֿוד|tr2=koved}}.",
+            ),
+            (
+                "{{pre|ja|最|長|tr1=sai|t1=most|tr2=chō|t2=leader}}",
+                "{{af|ja|最-|長|tr1=sai-|t1=most|tr2=chō|t2=leader}}",
+            ),
+        ],
+    )
+    def test_convert_prefix_to_affix_tr1_hyphen(self, before, after):
+        """
+        Ensure convert_prefix_to_affix() adds a hyphen to tr1 when needed
+        """
+        assert convert_prefix_to_affix(before) == after
+
+    @pytest.mark.parametrize(
+        "before, after",
+        [
             ("{{prefix|1=en|2=un|3=do}}", "{{affix|1=en|2=un-|3=do}}"),
             ("{{prefix|en|2=un|3=do}}", "{{affix|en|2=un-|3=do}}"),
         ],
