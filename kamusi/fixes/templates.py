@@ -117,15 +117,11 @@ def convert_prefix_to_affix(text):
             # Change the template name
             template.name = "affix"
 
-            # Get positional parameters (non-named)
-            positional = [param for param in template.params if not param.showkey]
-
-            # First positional param is the language code
-            # Second positional param is the first term - add hyphen if not already present
-            if len(positional) >= 2:
-                term = str(positional[1].value).strip()
-                if not term.endswith("-"):
-                    positional[1].value = term + "-"
+            if template.has(2):
+                param = template.get(2)
+                term = str(param.value).strip()
+                if term and not term.endswith("-"):
+                    param.value = term + "-"
 
             if template.has("alt1"):
                 alt = template.get("alt1")

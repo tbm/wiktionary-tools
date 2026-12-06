@@ -259,3 +259,16 @@ class TestConvertPrefixToAffix:
         Ensure convert_prefix_to_affix() adds a hyphen to alt1 when needed
         """
         assert convert_prefix_to_affix(before) == after
+
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            ("{{prefix|1=en|2=un|3=do}}", "{{affix|1=en|2=un-|3=do}}"),
+            ("{{prefix|en|2=un|3=do}}", "{{affix|en|2=un-|3=do}}"),
+        ],
+    )
+    def test_numbered_params(self, before, after):
+        """
+        Test numbered parameters
+        """
+        assert convert_prefix_to_affix(before) == after
