@@ -105,6 +105,19 @@ def convert_inline_params(text):
     return str(code)
 
 
+def _add_hyphen(param):
+    """
+    Append a hyphen to a param's value, preserving surrounding whitespace.
+
+    Does nothing if the value is empty or already ends in a hyphen.
+    """
+    raw = str(param.value)
+    text = raw.strip()
+    if text and not text.endswith("-"):
+        # Insert the hyphen right after the stripped text
+        param.value = raw.replace(text, text + "-", 1)
+
+
 def convert_prefix_to_affix(text):
     """
     Convert "prefix" templates to "affix", which requires adding the
@@ -118,16 +131,9 @@ def convert_prefix_to_affix(text):
             template.name = "affix"
 
             if template.has(2):
-                param = template.get(2)
-                term = str(param.value).strip()
-                if term and not term.endswith("-"):
-                    param.value = term + "-"
+                _add_hyphen(template.get(2))
 
             if template.has("alt1"):
-                alt = template.get("alt1")
-                alt_text = str(alt.value).strip()
-                # Skip empty values so we don't create a lone "-"
-                if alt_text and not alt_text.endswith("-"):
-                    alt.value = alt_text + "-"
+                _add_hyphen(template.get("alt1"))
 
     return str(wikicode)
