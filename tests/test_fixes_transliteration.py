@@ -43,3 +43,29 @@ class TestFixTrToT:
         Test fix_tr_to_t()
         """
         assert fix_tr_to_t(before) == after
+
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            (
+                "{{ety|de|:af|Grub<tr:a place name>|-er}}",
+                "{{ety|de|:af|Grub<t:a place name>|-er}}",
+            ),
+            (
+                "{{ety|de|:af|Job<tr:job>|Aussicht<tr:prospect>}}",
+                "{{ety|de|:af|Job<t:job>|Aussicht<t:prospect>}}",
+            ),
+            # real transliteration is untouched
+            ("{{affix|ja|最<tr:sai>|長}}", "{{affix|ja|最<tr:sai>|長}}"),
+            # inline syntax but no "tr"
+            (
+                "{{ety|de|:af|Band<t:band>|Säge<t:saw>}}",
+                "{{ety|de|:af|Band<t:band>|Säge<t:saw>}}",
+            ),
+        ],
+    )
+    def test_inline_tr(self, before, after):
+        """
+        Test fix_tr_to_t() with inline syntax
+        """
+        assert fix_tr_to_t(before) == after
