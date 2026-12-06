@@ -245,3 +245,17 @@ class TestConvertPrefixToAffix:
         Ensure convert_prefix_to_affix() works if the template name has whitespace
         """
         assert convert_prefix_to_affix(before) == after
+
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            ("{{prefix|en|un|do|alt1=un}}", "{{affix|en|un-|do|alt1=un-}}"),
+            ("{{pre|en|en|alt1=em|plumed}}", "{{affix|en|en-|alt1=em-|plumed}}"),
+            ("{{pre|en|ot|alt1=oto-|cadherin}}", "{{affix|en|ot-|alt1=oto-|cadherin}}"),
+        ],
+    )
+    def test_convert_prefix_to_affix_alt1_hyphen(self, before, after):
+        """
+        Ensure convert_prefix_to_affix() adds a hyphen to alt1 when needed
+        """
+        assert convert_prefix_to_affix(before) == after

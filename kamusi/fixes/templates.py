@@ -127,4 +127,11 @@ def convert_prefix_to_affix(text):
                 if not term.endswith("-"):
                     positional[1].value = term + "-"
 
+            if template.has("alt1"):
+                alt = template.get("alt1")
+                alt_text = str(alt.value).strip()
+                # Skip empty values so we don't create a lone "-"
+                if alt_text and not alt_text.endswith("-"):
+                    alt.value = alt_text + "-"
+
     return str(wikicode)
