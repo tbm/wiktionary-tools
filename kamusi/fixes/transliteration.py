@@ -9,22 +9,13 @@ Fixes for transliterations
 __license__ = "GPL-3.0-or-later"
 
 import re
-import unicodedata
 
 import mwparserfromhell
 
+from kamusi.scripts import is_latin
+
 TR_PARAM = re.compile(r"tr(\d+)$")
 MODIFIER = re.compile(r"<(\w+):[^<>]*>")
-
-
-def _is_latin(text):
-    """
-    True if the text has letters and all of them are Latin script.
-    """
-    letters = [c for c in text if c.isalpha()]
-    return bool(letters) and all(
-        unicodedata.name(c, "").startswith("LATIN") for c in letters
-    )
 
 
 def _fix_inline_tr(raw):
@@ -35,7 +26,7 @@ def _fix_inline_tr(raw):
     if "<" not in raw:
         return raw
     head = raw.split("<", 1)[0]
-    if not _is_latin(head):
+    if not is_latin(head):
         return raw
     mods = [m.group(1) for m in MODIFIER.finditer(raw)]
     if "tr" not in mods:
@@ -73,7 +64,7 @@ def fix_tr_to_t(text):
             term_value = template.get(term_index).value
             if term_value.filter_templates() or term_value.filter_comments():
                 continue
-            if not _is_latin(str(term_value)):
+            if not is_latin(str(term_value)):
                 continue
 
             raw = str(param.name)
