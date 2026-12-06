@@ -127,6 +127,9 @@ def _rename_template(template, new_name):
     template.name = raw.replace(old, new_name, 1)
 
 
+PREFIX_RENAMES = {"pre": "af", "prefix": "affix"}
+
+
 def convert_prefix_to_affix(text):
     """
     Convert "prefix" templates to "affix", which requires adding the
@@ -135,13 +138,16 @@ def convert_prefix_to_affix(text):
     wikicode = mwparserfromhell.parse(text)
 
     for template in wikicode.filter_templates():
-        if template.name.matches(("pre", "prefix")):
-            _rename_template(template, "affix")
+        old_template_name = str(template.name).strip()
+        if old_template_name not in PREFIX_RENAMES:
+            continue
 
-            if template.has(2):
-                _add_hyphen(template.get(2))
+        _rename_template(template, PREFIX_RENAMES[old_template_name])
 
-            if template.has("alt1"):
-                _add_hyphen(template.get("alt1"))
+        if template.has(2):
+            _add_hyphen(template.get(2))
+
+        if template.has("alt1"):
+            _add_hyphen(template.get("alt1"))
 
     return str(wikicode)

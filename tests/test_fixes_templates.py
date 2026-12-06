@@ -250,8 +250,8 @@ class TestConvertPrefixToAffix:
         "before, after",
         [
             ("{{prefix|en|un|do|alt1=un}}", "{{affix|en|un-|do|alt1=un-}}"),
-            ("{{pre|en|en|alt1=em|plumed}}", "{{affix|en|en-|alt1=em-|plumed}}"),
-            ("{{pre|en|ot|alt1=oto-|cadherin}}", "{{affix|en|ot-|alt1=oto-|cadherin}}"),
+            ("{{pre|en|en|alt1=em|plumed}}", "{{af|en|en-|alt1=em-|plumed}}"),
+            ("{{pre|en|ot|alt1=oto-|cadherin}}", "{{af|en|ot-|alt1=oto-|cadherin}}"),
         ],
     )
     def test_convert_prefix_to_affix_alt1_hyphen(self, before, after):
@@ -277,8 +277,8 @@ class TestConvertPrefixToAffix:
         "before, after",
         [
             ("{{ prefix |en|un|do}}", "{{ affix |en|un-|do}}"),
-            ("{{pre |en|un|do}}", "{{affix |en|un-|do}}"),
-            ("{{ pre|en|un|do}}", "{{ affix|en|un-|do}}"),
+            ("{{pre |en|un|do}}", "{{af |en|un-|do}}"),
+            ("{{ pre|en|un|do}}", "{{ af|en|un-|do}}"),
         ],
     )
     def test_whitespace_preserved_template_name(self, before, after):
