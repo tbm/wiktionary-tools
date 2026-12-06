@@ -7,5 +7,9 @@ Fixes for Wiktionary
 """
 
 from kamusi.fixes.lang_code import fix_lang_code
+from kamusi.fixes.templates import convert_inline_params
 
-__all__ = ["fix_lang_code"]
+__all__ = [
+    "fix_lang_code",
+    "convert_inline_params",
+]
