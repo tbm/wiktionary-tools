@@ -187,6 +187,21 @@ class TestConvertInlineParams:  # pylint: disable=too-many-public-methods
             after = (test_dir / "after" / path.stem).read_text(encoding="utf-8")
             assert convert_inline_params(before) == after
 
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            (
+                "{{ af|sw|m-|pika|alt2=-pika|-aji}}",
+                "{{ af|sw|m-|pika<alt:-pika>|-aji}}",
+            ),
+        ],
+    )
+    def test_convert_inline_params_template_whitespace(self, before, after):
+        """
+        Ensure convert_inline_params() works if the template name has whitespace
+        """
+        assert convert_inline_params(before) == after
+
 
 # ----------------------------------------------------------------
 # convert_prefix_to_affix()
@@ -216,3 +231,17 @@ class TestConvertPrefixToAffix:
         Ensure other templates are untouched
         """
         assert convert_prefix_to_affix(text) == text
+
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            ("{{prefix|sw|u|pana}}", "{{affix|sw|u-|pana}}"),
+            ("{{prefix|sw|ki|soma|t2=to read}}", "{{affix|sw|ki-|soma|t2=to read}}"),
+            ("{{prefix|en|un|happy}}", "{{affix|en|un-|happy}}"),
+        ],
+    )
+    def test_convert_prefix_to_affix_template_whitespace(self, before, after):
+        """
+        Ensure convert_prefix_to_affix() works if the template name has whitespace
+        """
+        assert convert_prefix_to_affix(before) == after

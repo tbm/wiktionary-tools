@@ -51,9 +51,7 @@ def convert_inline_params(text):
     code = mwparserfromhell.parse(text)
 
     for template in code.filter_templates(recursive=True):
-        template_name = str(template.name).strip()
-
-        if template_name in SKIP_TEMPLATES:
+        if template.name.matches(SKIP_TEMPLATES):
             continue
 
         positional = [param for param in template.params if not param.showkey]
@@ -76,7 +74,7 @@ def convert_inline_params(text):
             if match:
                 prefix, number = match.groups()
                 number = int(number)
-            elif template_name in UNNUMBERED_AS_ONE:
+            elif template.name.matches(UNNUMBERED_AS_ONE):
                 prefix = name
                 number = 1
             else:
@@ -115,9 +113,7 @@ def convert_prefix_to_affix(text):
     wikicode = mwparserfromhell.parse(text)
 
     for template in wikicode.filter_templates():
-        template_name = str(template.name).strip()
-
-        if template_name in ("pre", "prefix"):
+        if template.name.matches(("pre", "prefix")):
             # Change the template name
             template.name = "affix"
 

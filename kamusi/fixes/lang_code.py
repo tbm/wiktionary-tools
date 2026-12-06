@@ -343,10 +343,9 @@ def fix_lang_code(text, lang):
     code = mwparserfromhell.parse(text)
 
     for template in code.filter_templates(recursive=True):
-        template_name = str(template.name).strip()
-        if template_name not in LANGCODE_TEMPLATES:
+        if not template.name.matches(LANGCODE_TEMPLATES):
             continue
-        if template_name in LANGCODE_TEMPLATES_IGNORE:
+        if template.name.matches(LANGCODE_TEMPLATES_IGNORE):
             continue
         # affix with nocat is no problem
         if template.has("nocat"):
@@ -362,12 +361,12 @@ def fix_lang_code(text, lang):
         val = str(template.get(param).value)
         # quote templates allow a comma-separated list of language codes.
         # Let's ignore those to avoid adding too much complexity.
-        if template_name.startswith("quote-") or template_name.startswith("cite-"):
+        if template.name.startswith(("quote-", "cite-")):
             if "," in val:
                 continue
         # "surf" allows + syntax in parameter 1, pushing the lang code
         # to parameter 2
-        if template_name.startswith("surf") and val.lstrip().startswith("+"):
+        if template.name.startswith("surf") and val.lstrip().startswith("+"):
             # +lit has no lang code
             if val.strip() == "+lit":
                 continue
