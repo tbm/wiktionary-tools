@@ -82,3 +82,18 @@ class TestFixTrToT:
         Ensure right offset
         """
         assert fix_tr_to_t(text) == text
+
+    def test_nested_inline_tr(self):
+        """
+        Test nested inline
+        """
+        text = "{{ety|pl|:lbor|la:Jonas<ety:uder<grc:Ἰωνᾶς<ety:uder<hbo:יוֹנָה<tr:yonáh>>>>>|text=3|tree=1}}"
+        assert fix_tr_to_t(text) == text
+
+    def test_prefix_head(self):
+        """
+        Test with language prefix on the head
+        """
+        before = "{{ety|pl|:lbor|la:Jonas<tr:Jonah>}}"
+        after = "{{ety|pl|:lbor|la:Jonas<t:Jonah>}}"
+        assert fix_tr_to_t(before) == after

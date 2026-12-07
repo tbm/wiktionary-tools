@@ -12,27 +12,33 @@ import re
 
 import mwparserfromhell
 
+from kamusi.inline_modifiers import (
+    UnbalancedError,
+    rewrite_modifiers,
+    strip_lang,
+)
 from kamusi.scripts import is_latin
 from kamusi.templates import term_offset
 
 TR_PARAM = re.compile(r"tr(\d+)$")
-MODIFIER = re.compile(r"<(\w+):[^<>]*>")
 
 
-def _fix_inline_tr(raw):
+def _fix_inline_tr(s):
     """
-    Rename an inline <tr:...> modifier to <t:...> if the term (the text
-    before the first "<") is Latin script.
+    Rename <tr:...> to <t:...> where the head of its own node is Latin.
     """
-    if "<" not in raw:
-        return raw
-    head = raw.split("<", 1)[0]
-    if not is_latin(head):
-        return raw
-    mods = [m.group(1) for m in MODIFIER.finditer(raw)]
-    if "tr" not in mods:
-        return raw
-    return raw.replace("<tr:", "<t:", 1)
+
+    def rewrite(head, name, siblings):
+        if name != "tr" or not is_latin(strip_lang(head)):
+            return None
+        if "t" in siblings or "gloss" in siblings:
+            return None
+        return "t"
+
+    try:
+        return rewrite_modifiers(s, rewrite)
+    except UnbalancedError:
+        return s
 
 
 def fix_tr_to_t(text):
