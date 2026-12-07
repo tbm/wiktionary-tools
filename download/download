@@ -25,14 +25,14 @@ import kamusi
 
 def get_text(page, delay=20):
     """
-    Get the text from a Wikimedia page - try again if there's a server error
+    Get the text of a page, retrying after a server error.
     """
-    try:
-        return page.text
-    except pywikibot.exceptions.ServerError:
-        print("Sleeping before trying again...")
-        time.sleep(delay)
-        return get_text(page)
+    while True:
+        try:
+            return page.text
+        except pywikibot.exceptions.ServerError:
+            print("Sleeping before trying again...")
+            time.sleep(delay)
 
 
 def delete_stale_files(out, seen):
