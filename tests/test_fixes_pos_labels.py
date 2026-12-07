@@ -22,7 +22,7 @@ class TestGlossToPos:
                 "{{pre|ki|ka|tr1=diminutive|mũcoroge}}",
                 "{{pre|ki|ka|pos1=diminutive|mũcoroge}}",
             ),
-            ("{{af|sw|m-|pika|t2=Diminutive}}", "{{af|sw|m-|pika|pos2=Diminutive}}"),
+            ("{{af|sw|ki-|jino|t2=Diminutive}}", "{{af|sw|ki-|jino|pos2=Diminutive}}"),
         ],
     )
     def test_fix_gloss_to_pos(self, before, after):
