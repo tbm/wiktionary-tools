@@ -26,6 +26,4 @@ def term_offset(name):
     Number of leading non-term positional params for a template name,
     so term N is positional param N + offset.
     """
-    return TERM_OFFSET_OVERRIDES.get(
-        str(name).strip(), DEFAULT_TERM_OFFSET
-    )
+    return TERM_OFFSET_OVERRIDES.get(str(name).strip(), DEFAULT_TERM_OFFSET)
