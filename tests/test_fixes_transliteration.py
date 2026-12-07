@@ -97,3 +97,25 @@ class TestFixTrToT:
         before = "{{ety|pl|:lbor|la:Jonas<tr:Jonah>}}"
         after = "{{ety|pl|:lbor|la:Jonas<t:Jonah>}}"
         assert fix_tr_to_t(before) == after
+
+    def test_flag_modifier_round_trips(self):
+        """
+        Test that inline modifiers are not changed
+        """
+        before = "{{ety|sw|:af|u-<id:noun>|en:Greek<bor>|tree=1|text=+}}"
+        assert fix_tr_to_t(before) == before
+
+    def test_flag_alongside_tr(self):
+        """
+        Test inline modifiers without separator and with "<tr:...>"
+        """
+        before = "{{ety|sw|:af|Greek<bor><tr:a place>}}"
+        after = "{{ety|sw|:af|Greek<bor><t:a place>}}"
+        assert fix_tr_to_t(before) == after
+
+    def test_bare_tr_flag_is_not_renamed(self):
+        """
+        Test for <tr>
+        """
+        before = "{{ety|sw|:af|Greek<tr>}}"
+        assert fix_tr_to_t(before) == before

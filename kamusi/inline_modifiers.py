@@ -15,16 +15,8 @@ import re
 from typing import NamedTuple
 
 
-class InlineSyntaxError(ValueError):
-    """The inline modifier syntax could not be parsed."""
-
-
-class UnbalancedError(InlineSyntaxError):
+class UnbalancedError(ValueError):
     """Raised when "<" and ">" do not pair up."""
-
-
-class MissingColonError(InlineSyntaxError):
-    """Raised when a modifier has no "name:value" colon."""
 
 
 class InlineModifier(NamedTuple):
@@ -33,6 +25,7 @@ class InlineModifier(NamedTuple):
     """
 
     name: str
+    sep: str  # # ":" if the modifier has a value, "" for flags like <bor>
     value: str
     start: int  # index of "<"
     end: int  # index of the matching ">"
@@ -69,9 +62,7 @@ def split_node(s):
                 raise UnbalancedError(s)
             if depth == 0:
                 name, sep, value = s[start + 1 : j].partition(":")
-                if not sep:
-                    raise MissingColonError(s)
-                mods.append(InlineModifier(name, value, start, j))
+                mods.append(InlineModifier(name, sep, value, start, j))
     if depth != 0:
         raise UnbalancedError(s)
     return InlineNode(s[:i], mods)
@@ -105,7 +96,7 @@ def rewrite_modifiers(s, rewrite):
         value = mod.value
         if "<" in value:
             value = rewrite_modifiers(value, rewrite)
-        out.append(f"<{new_name}:{value}>")
+        out.append(f"<{new_name}{mod.sep}{value}>")
         cursor = mod.end + 1
     out.append(s[cursor:])
     return "".join(out)
