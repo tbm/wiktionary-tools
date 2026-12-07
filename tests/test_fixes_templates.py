@@ -202,6 +202,14 @@ class TestConvertInlineParams:  # pylint: disable=too-many-public-methods
         """
         assert convert_inline_params(before) == after
 
+    def test_pl_offset(self):
+        """
+        Ensure correct offset
+        """
+        before = "{{pl|mk|ota|حمام|tr1=hamam|t1=bathhouse|ـلق|tr2=-lık}}"
+        after = "{{pl|mk|ota|حمام<tr:hamam><t:bathhouse>|ـلق<tr:-lık>}}"
+        assert convert_inline_params(before) == after
+
 
 # ----------------------------------------------------------------
 # convert_prefix_to_affix()

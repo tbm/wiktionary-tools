@@ -13,6 +13,7 @@ import re
 import mwparserfromhell
 
 from kamusi.scripts import is_latin
+from kamusi.templates import term_offset
 
 TR_PARAM = re.compile(r"tr(\d+)$")
 MODIFIER = re.compile(r"<(\w+):[^<>]*>")
@@ -56,9 +57,7 @@ def fix_tr_to_t(text):
             if not match:
                 continue
             n = match.group(1)
-
-            # Assumes the language code is param 1, so term N is param N+1
-            term_index = int(n) + 1
+            term_index = int(n) + term_offset(template.name.strip())
             if not template.has(term_index):
                 continue
             term_value = template.get(term_index).value

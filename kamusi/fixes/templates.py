@@ -12,6 +12,8 @@ import re
 
 import mwparserfromhell
 
+from kamusi.templates import term_offset
+
 _NUMBERED_PARAM = re.compile(r"^(.+?)(\d+)$")
 
 
@@ -82,16 +84,15 @@ def convert_inline_params(text):
                 # support this conversion.
                 continue
 
-            # foo1 -> positional[1]
-            # foo2 -> positional[2]
-            if number >= len(positional):
+            index = number + term_offset(template.name.strip()) - 1
+            if index >= len(positional):
                 continue
 
             # gloss -> t
             if prefix == "gloss":
                 prefix = "t"
 
-            additions.setdefault(number, []).append(f"<{prefix}:{value}>")
+            additions.setdefault(index, []).append(f"<{prefix}:{value}>")
             remove.append(param)
 
         for index, inline in additions.items():

@@ -69,3 +69,10 @@ class TestFixTrToT:
         Test fix_tr_to_t() with inline syntax
         """
         assert fix_tr_to_t(before) == after
+
+    def test_pl_tr_is_not_renamed(self):
+        """
+        Ensure right offset
+        """
+        before = "{{pl|mk|ota|حمام|tr1=hamam|t1=bathhouse|ـلق|tr2=-lık}}"
+        assert fix_tr_to_t(before) == before
