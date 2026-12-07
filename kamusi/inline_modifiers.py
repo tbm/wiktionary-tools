@@ -14,6 +14,8 @@ __license__ = "GPL-3.0-or-later"
 import re
 from typing import NamedTuple
 
+CHAIN_MODIFIERS = {"ety"}
+
 
 class UnbalancedError(ValueError):
     """Raised when "<" and ">" do not pair up."""
@@ -75,13 +77,13 @@ def strip_lang(head):
     return re.sub(r"^[\w-]+:", "", head)
 
 
-def rewrite_modifiers(s, rewrite):
+def rewrite_modifiers(s, rewrite, in_chain=False):
     """
     Rename modifiers at every nesting level.
 
-    rewrite(head, name, sibling_names) is called for each modifier with
-    the head of the node it belongs to and the names of all modifiers
-    on that node. It returns the new name, or None to keep the old one.
+    rewrite(head, name, sep, sibling_names) is called for each modifier
+    with the head of the node it belongs to and the names of all modifiers
+    on that node.  It returns the new name, or None to keep the old one.
     Raises UnbalancedError; the input is never partly rewritten.
     """
     node = split_node(s)
@@ -92,10 +94,16 @@ def rewrite_modifiers(s, rewrite):
     out, cursor = [], 0
     for mod in node.mods:
         out.append(s[cursor : mod.start])
-        new_name = rewrite(node.head, mod.name, names) or mod.name
+        new_name = mod.name
+        if not in_chain:  # in a chain, modifier names are language codes
+            new_name = rewrite(node.head, mod.name, mod.sep, names) or mod.name
         value = mod.value
         if "<" in value:
-            value = rewrite_modifiers(value, rewrite)
+            value = rewrite_modifiers(
+                value,
+                rewrite,
+                in_chain=(not in_chain and mod.name in CHAIN_MODIFIERS),
+            )
         out.append(f"<{new_name}{mod.sep}{value}>")
         cursor = mod.end + 1
     out.append(s[cursor:])

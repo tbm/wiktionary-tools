@@ -119,3 +119,18 @@ class TestFixTrToT:
         """
         before = "{{ety|sw|:af|Greek<tr>}}"
         assert fix_tr_to_t(before) == before
+
+    def test_tr_as_language_is_not_renamed(self):
+        """
+        "tr:" can refer to Turkish
+        """
+        before = "{{ety|es|:bor|el:μπουζούκι<t:bouzouki><ety:uder<tr:bozuk<t:out of order, rotten>>>|text=2|tree=1}}"
+        assert fix_tr_to_t(before) == before
+
+    def test_real_tr_next_to_chain_is_still_fixed(self):
+        """
+        "tr" next to an "ety" chain needs to be fixed
+        """
+        before = "{{ety|de|:af|Grub<tr:a place name><ety:uder<la:Jonas>>|-er}}"
+        after = "{{ety|de|:af|Grub<t:a place name><ety:uder<la:Jonas>>|-er}}"
+        assert fix_tr_to_t(before) == after

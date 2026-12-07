@@ -28,8 +28,8 @@ def _fix_inline_tr(s):
     Rename <tr:...> to <t:...> where the head of its own node is Latin.
     """
 
-    def rewrite(head, name, siblings):
-        if name != "tr" or not is_latin(strip_lang(head)):
+    def rewrite(head, name, sep, siblings):
+        if name != "tr" or not sep or not is_latin(strip_lang(head)):
             return None
         if "t" in siblings or "gloss" in siblings:
             return None
