@@ -70,9 +70,15 @@ class TestFixTrToT:
         """
         assert fix_tr_to_t(before) == after
 
-    def test_pl_tr_is_not_renamed(self):
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "{{pl|mk|ota|حمام|tr1=hamam|t1=bathhouse|ـلق|tr2=-lık}}",
+            "{{pseudo-loan|tr|fa-cls|ota:اسرار|کَش|tr1=esrâr}}",
+        ],
+    )
+    def test_tr_is_not_renamed(self, text):
         """
         Ensure right offset
         """
-        before = "{{pl|mk|ota|حمام|tr1=hamam|t1=bathhouse|ـلق|tr2=-lık}}"
-        assert fix_tr_to_t(before) == before
+        assert fix_tr_to_t(text) == text

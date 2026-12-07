@@ -15,6 +15,7 @@ DEFAULT_TERM_OFFSET = 1
 # Templates with more than one leading non-term positional param
 # (language codes etc.). Add entries as they are found.
 TERM_OFFSET_OVERRIDES = {
+    "pseudo-loan": 2,
     "pseudoloan": 2,
     "pl": 2,
 }

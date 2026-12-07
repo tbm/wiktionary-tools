@@ -18,6 +18,7 @@ class TestTermOffset:
     def test_term_offset(self):
         assert term_offset("pl") == 2
         assert term_offset("pseudoloan") == 2
+        assert term_offset("pseudo-loan") == 2
         assert term_offset("af") == 1
 
     def test_term_offset_whitespace(self):
