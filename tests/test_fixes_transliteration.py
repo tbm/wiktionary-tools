@@ -134,3 +134,10 @@ class TestFixTrToT:
         before = "{{ety|de|:af|Grub<tr:a place name><ety:uder<la:Jonas>>|-er}}"
         after = "{{ety|de|:af|Grub<t:a place name><ety:uder<la:Jonas>>|-er}}"
         assert fix_tr_to_t(before) == after
+
+    def test_head_tr_is_left_alone(self):
+        """
+        Skip "head" templates since they can contain "tr"
+        """
+        before = "{{head|fa|interjection|tr1=xexexe|tr2=xxx}}"
+        assert fix_tr_to_t(before) == before

@@ -22,6 +22,10 @@ from kamusi.templates import term_offset
 
 TR_PARAM = re.compile(r"tr(\d+)$")
 
+# Templates where trN is the transliteration of the headword (headN or
+# the page title), not of a positional term.
+HEADWORD_TR_TEMPLATES = {"head"}
+
 
 def _fix_inline_tr(s):
     """
@@ -49,6 +53,8 @@ def fix_tr_to_t(text):
     wikicode = mwparserfromhell.parse(text)
 
     for template in wikicode.filter_templates():
+        if template.name.matches(HEADWORD_TR_TEMPLATES):
+            continue
         for param in list(template.params):
             param_name = str(param.name).strip()
             if param_name.isdigit():

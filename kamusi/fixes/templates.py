@@ -16,7 +16,6 @@ from kamusi.templates import term_offset
 
 _NUMBERED_PARAM = re.compile(r"^(.+?)(\d+)$")
 
-
 # Templates that don't support inline parameter syntax.
 SKIP_TEMPLATES = {
     # No support for inline syntax
