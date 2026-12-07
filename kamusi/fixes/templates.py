@@ -24,6 +24,7 @@ SKIP_TEMPLATES = {
     "sw-der",
     "sw-decl",
     "sw-decl-verbal",
+    "head",
 }
 
 # Templates that support unnumbered parameters as equivalent to

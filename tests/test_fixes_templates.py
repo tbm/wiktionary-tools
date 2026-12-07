@@ -73,6 +73,13 @@ class TestConvertInlineParams:  # pylint: disable=too-many-public-methods
         before = "{{sw-der|a|b|c|nom1=foo|nom2=bar}}"
         assert convert_inline_params(before) == before
 
+    def test_head_not_converted_to_inline(self):
+        """
+        Test convert_inline_params(): test head - don't convert
+        """
+        before = "{{head|fa|interjection|tr1=xexexe|tr2=xxx}}"
+        assert convert_inline_params(before) == before
+
     def test_convert_inline_params_unnumbered_reduplication(self):
         """
         Test convert_inline_params(): test reduplication with unnumbered parameter
