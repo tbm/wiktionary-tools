@@ -27,6 +27,7 @@ Homepage = "https://github.com/tbm/wiktionary-tools"
 
 [project.optional-dependencies]
 dev = ["pytest", "pylint"]
+test = ["pytest"]
 
 [project.scripts]
 kamusi-fix-lang-code = "kamusi.cli.fix_lang_code:main"
