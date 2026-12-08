@@ -9,9 +9,30 @@ Tests for kamusi.fixes.translations functions
 import pytest
 
 from kamusi.fixes.translations import (
+    fix_trans_line_cosmetic,
     fix_trans_line_spacing,
     fix_trans_non_standard_symbols,
 )
+
+
+# ----------------------------------------------------------------
+# fix_trans_line_cosmetic()
+# ----------------------------------------------------------------
+class TestFixTransLineCosmetic:
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            # Remove trailing comma
+            ("* Swahili: {{t|sw|mti}},", "* Swahili: {{t|sw|mti}}"),
+            ("* Swahili: {{t|sw|mti}} ,", "* Swahili: {{t|sw|mti}}"),
+            ("* Swahili: {{t|sw|mti}} , ", "* Swahili: {{t|sw|mti}}"),
+        ],
+    )
+    def test_fix_trans_line_cosmetic(self, before, after):
+        """
+        Test fix_trans_line_cosmetic()
+        """
+        assert fix_trans_line_cosmetic(before) == after
 
 
 # ----------------------------------------------------------------

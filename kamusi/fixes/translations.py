@@ -11,6 +11,15 @@ __license__ = "GPL-3.0-or-later"
 import re
 
 
+def fix_trans_line_cosmetic(line):
+    """
+    Fix cosmetic issues in a translation line
+    """
+    # Remove trailing comma
+    line = re.sub(r"\}\} *, *$", "}}", line)
+    return line
+
+
 def fix_trans_line_spacing(line):
     """
     Fix spacing between the elements of a translation line
