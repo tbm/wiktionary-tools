@@ -29,6 +29,8 @@ dev = ["pytest", "pylint"]
 
 [project.scripts]
 kamusi-fix-lang-code = "kamusi.cli.fix_lang_code:main"
+kamusi-download = "kamusi.cli.download:main"
+kamusi-extract-dump = "kamusi.cli.extract_dump:main"
 
 [tool.setuptools.packages.find]
 include = ["kamusi*"]
