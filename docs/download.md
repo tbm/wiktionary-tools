@@ -7,7 +7,7 @@ Sometimes it's useful to have a local copy of Wiktionary for a given language, f
 
 Wikimedia provides dump files of the latest [Wiktionary information](https://dumps.wikimedia.org/enwiktionary/latest/) from which entries can be extracted.  Specifically, the [dump "pages-articles" file](https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2) is required.  It contains the latest revisions of all pages.
 
-The tool `kamusi-extract-dump` can be used to extract all entries for a given language.  For example, the following command will write all Swahili (lang code `sw`) entries to the directory `out`.  Each entry will be stored as a separate file, using the page title from Wiktionary as the file name.
+The tool `kamusi-extract-dump` can be used to extract all entries for a given language.  For example, the following command will write all Swahili (lang code `sw`) entries to the directory `swahili`.  Each entry will be stored as a separate file, using the page title from Wiktionary as the file name.
 
     kamusi-extract-dump enwiktionary-latest-pages-articles.xml.bz2 --lang sw --out swahili
 
@@ -53,7 +53,7 @@ Now import all files into Git:
 
 Subsequently, sync the entries, add them to Git and review the changes:
 
-    kamusi-download --lang sw --out .
+    kamusi-download --lang sw --out swahili
     cd swahili
     git add -A .
     git commit . -m "Update"
