@@ -15,8 +15,10 @@ def fix_trans_line_spacing(line):
     """
     Fix spacing between the elements of a translation line
     """
-    # Add space between elements
+    # Fix space between elements
     line = line.replace("}},{{", "}}, {{")
+    line = re.sub(r"\}\} +,\s*\{\{", "}}, {{", line)
+    line = re.sub(r"}}  +{{", "}} {{", line)
     # Remove white space before colon
     line = re.sub(r"([a-z])\s*:\s*\{\{", r"\1: {{", line)
     # Add whitespace after bullet point
