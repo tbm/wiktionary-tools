@@ -376,5 +376,5 @@ def fix_lang_code(text, lang):
         if not old_langcode:
             continue
         if not lang_codes_match(old_langcode, lang, permissive=True):
-            template.get(param).value = val.replace(old_langcode, lang, count=1)
+            template.get(param).value = val.replace(old_langcode, lang, 1)
     return str(code)
