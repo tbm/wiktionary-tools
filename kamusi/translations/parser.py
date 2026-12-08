@@ -15,6 +15,7 @@ from .models import TranslationBox, TranslationItem, TranslationLine
 T_TEMPLATES = {"t", "t+", "t-", "t+check", "t-check", "tt", "tt+"}
 TRANS_TOP_RE = re.compile(r"\{\{\s*(?:trans-top|checktrans-top)\b")
 TRANS_BOTTOM_RE = re.compile(r"(?:\}\})?\{\{\s*(?:trans-bottom)\s*\}\}")
+TRANS_MULTI_TRANS_RE = re.compile(r"\{\{\s*multitrans\s*|\s*data=")
 TRANS_LINE_RE = re.compile(
     r"^(?P<bullets>[*:]+)\s*(?P<lang>[^:{]+?)\s*:\s*(?P<rest>.*)$"
 )
@@ -87,6 +88,8 @@ def parse_translations(
             if current:
                 boxes.append(current)
             current = None
+        elif current and TRANS_MULTI_TRANS_RE.match(line):
+            pass
         elif current and line.strip() == "}}":  # ignore "multitrans" marker
             pass
         elif current is not None:
