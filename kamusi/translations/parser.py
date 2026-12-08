@@ -13,9 +13,11 @@ import mwparserfromhell
 from .models import TranslationBox, TranslationItem, TranslationLine
 
 T_TEMPLATES = {"t", "t+", "t-", "t+check", "t-check", "tt", "tt+"}
-BOX_OPEN = ("{{trans-top", "{{checktrans-top")
-BOX_CLOSE = "{{trans-bottom"
-LINE_RE = re.compile(r"^(?P<bullets>[*:]+)\s*(?P<lang>[^:{]+?)\s*:\s*(?P<rest>.*)$")
+TRANS_BOX_OPEN = ("{{trans-top", "{{checktrans-top")
+TRANS_BOX_CLOSE = "{{trans-bottom"
+TRANS_LINE_RE = re.compile(
+    r"^(?P<bullets>[*:]+)\s*(?P<lang>[^:{]+?)\s*:\s*(?P<rest>.*)$"
+)
 
 
 def parse_item(template: mwparserfromhell.nodes.Template) -> TranslationItem:
@@ -50,7 +52,7 @@ def parse_line(line: str, parent: str | None) -> TranslationLine | None:
     """
     Parse a translation line from a translation box
     """
-    m = LINE_RE.match(line.strip())
+    m = TRANS_LINE_RE.match(line.strip())
     if not m:
         return None
     level = len(m["bullets"])
@@ -72,12 +74,12 @@ def parse_translations(text: str) -> list[TranslationBox]:
     parent: str | None = None
 
     for line in text.splitlines():
-        if line.startswith(BOX_OPEN):
+        if line.startswith(TRANS_BOX_OPEN):
             template = mwparserfromhell.parse(line).filter_templates()[0]
             gloss = str(template.get("1").value).strip() if template.has("1") else None
             current = TranslationBox(gloss, [])
             parent = None
-        elif line.startswith(BOX_CLOSE) or not line.strip():
+        elif line.startswith(TRANS_BOX_CLOSE) or not line.strip():
             if current:
                 boxes.append(current)
             current = None
