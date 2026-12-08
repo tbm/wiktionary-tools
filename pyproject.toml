@@ -8,6 +8,7 @@ version = "0.0.1"
 description = "Python tools and library for Wiktionary"
 license = "GPL-3.0-or-later"
 license-files = ["COPYING"]
+requires-python = ">=3.10"
 dependencies = [
   "requests",
   "click",
@@ -35,6 +36,9 @@ kamusi-extract-translations = "kamusi.cli.extract_translations:main"
 
 [tool.setuptools.packages.find]
 include = ["kamusi*", "isofyi"]
+
+[tool.pylint.main]
+py-version = "3.10"
 
 [tool.pylint.basic]
 no-docstring-rgx = "^(_|test_|Test)"
