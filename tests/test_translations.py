@@ -305,3 +305,13 @@ class TestParseTranslations:
         boxes = parse_translations(text)
         assert [b.gloss for b in boxes] == ["first", "second", "third"]
         assert [b.lines[0].language for b in boxes] == ["French", "German", "Swahili"]
+
+    def test_box_multitrans(self):
+        text = (
+            "{{ trans-top|first}}{{multitrans|data=\n* French: {{tt|fr|a}}\n}}{{ trans-bottom}}\n"
+            "{{trans-top |second}}\n* German: {{tt|de|b}}\n{{trans-bottom }}\n"
+            "{{ trans-top |third}}{{multitrans|data=\n* Swahili: {{tt|sw|b}}\n}}{{ trans-bottom }}\n"
+        )
+        boxes = parse_translations(text)
+        assert [b.gloss for b in boxes] == ["first", "second", "third"]
+        assert [b.lines[0].language for b in boxes] == ["French", "German", "Swahili"]

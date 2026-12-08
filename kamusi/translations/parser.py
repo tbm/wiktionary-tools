@@ -14,7 +14,7 @@ from .models import TranslationBox, TranslationItem, TranslationLine
 
 T_TEMPLATES = {"t", "t+", "t-", "t+check", "t-check", "tt", "tt+"}
 TRANS_TOP_RE = re.compile(r"\{\{\s*(?:trans-top|checktrans-top)\b")
-TRANS_BOTTOM_RE = re.compile(r"\{\{\s*(?:trans-bottom)\s*\}\}")
+TRANS_BOTTOM_RE = re.compile(r"(?:\}\})?\{\{\s*(?:trans-bottom)\s*\}\}")
 TRANS_LINE_RE = re.compile(
     r"^(?P<bullets>[*:]+)\s*(?P<lang>[^:{]+?)\s*:\s*(?P<rest>.*)$"
 )
