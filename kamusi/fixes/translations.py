@@ -10,6 +10,18 @@ __license__ = "GPL-3.0-or-later"
 
 import re
 
+INVALID_BULLETS_RE = re.compile(r"(\*)(\*+)(.*)")
+
+
+def fix_trans_line_syntax(line):
+    """
+    Fix syntax issues in a translation line
+    """
+    # Fix level indicator
+    if match := INVALID_BULLETS_RE.match(line):
+        line = "*" + ":" * len(match.group(2)) + " " + match.group(3).lstrip()
+    return line
+
 
 def fix_trans_line_cosmetic(line):
     """

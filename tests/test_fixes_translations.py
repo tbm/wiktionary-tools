@@ -9,10 +9,31 @@ Tests for kamusi.fixes.translations functions
 import pytest
 
 from kamusi.fixes.translations import (
+    fix_trans_line_syntax,
     fix_trans_line_cosmetic,
     fix_trans_line_spacing,
     fix_trans_non_standard_symbols,
 )
+
+
+# ----------------------------------------------------------------
+# fix_trans_line_syntax()
+# ----------------------------------------------------------------
+class TestFixTransLineSyntax:
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            # Fix level indicator
+            ("** Swahili: {{t|sw|mti}}", "*: Swahili: {{t|sw|mti}}"),
+            ("*** Swahili: {{t|sw|mti}}", "*:: Swahili: {{t|sw|mti}}"),
+            ("**Swahili: {{t|sw|mti}}", "*: Swahili: {{t|sw|mti}}"),
+        ],
+    )
+    def test_fix_trans_line_syntax(self, before, after):
+        """
+        Test fix_trans_line_syntax()
+        """
+        assert fix_trans_line_syntax(before) == after
 
 
 # ----------------------------------------------------------------
