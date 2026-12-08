@@ -41,6 +41,7 @@ import kamusi
 )
 @click.option(
     "--out",
+    "out_dir",
     required=True,
     type=click.Path(
         file_okay=False,
@@ -48,12 +49,12 @@ import kamusi
     ),
     help="Directory for output",
 )
-def main(dump_file: Path, lang: str, out: Path) -> None:
+def main(dump_file: Path, lang: str, out_dir: Path) -> None:
     """
     Extract language entries from a MediaWiki XML dump
     """
 
-    out.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     if dump_file.suffix == ".bz2":
         opener = bz2.open
@@ -82,7 +83,7 @@ def main(dump_file: Path, lang: str, out: Path) -> None:
             filename = filename.replace("\\", "_")
             filename = filename.replace("\0", "_")
 
-            output_file = out / filename
+            output_file = out_dir / filename
             output_file.write_text(entry + "\n", encoding="utf-8")
 
             # Stamp the file with the revision time instead of the current time
@@ -94,7 +95,7 @@ def main(dump_file: Path, lang: str, out: Path) -> None:
             if count % 1000 == 0:
                 click.echo(f"Extracted {count} entries...", err=True)
 
-    click.echo(f"Finished. Extracted {count} entries to {out}")
+    click.echo(f"Finished. Extracted {count} entries to {out_dir}")
 
 
 if __name__ == "__main__":
