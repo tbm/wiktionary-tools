@@ -27,6 +27,8 @@ class TestFixTransLineAddSpacing:
             ),
             ("* French : {{t+|fr|sagacité|f}}", "* French: {{t+|fr|sagacité|f}}"),
             ("*French : {{t+|fr|sagacité|f}}", "* French: {{t+|fr|sagacité|f}}"),
+            ("*:Tunisian Arabic: {{t|aeb|foo}}", "*: Tunisian Arabic: {{t|aeb|foo}}"),
+            ("*::Foo: {{t|foo|bar}}", "*:: Foo: {{t|foo|bar}}"),
         ],
     )
     def test_fix_trans_line_spacing(self, before, after):

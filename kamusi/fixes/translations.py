@@ -20,7 +20,7 @@ def fix_trans_line_spacing(line):
     # Remove white space before colon
     line = re.sub(r"([a-z])\s*:\s*\{\{", r"\1: {{", line)
     # Add whitespace after bullet point
-    line = re.sub(r"^\*(\w)", r"* \1", line)
+    line = re.sub(r"^(\*:*)(\w)", r"\1 \2", line)
     return line
 
 
