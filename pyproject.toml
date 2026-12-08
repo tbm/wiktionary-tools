@@ -34,7 +34,7 @@ kamusi-extract-dump = "kamusi.cli.extract_dump:main"
 kamusi-extract-translations = "kamusi.cli.extract_translations:main"
 
 [tool.setuptools.packages.find]
-include = ["kamusi*"]
+include = ["kamusi*", "isofyi"]
 
 [tool.pylint.basic]
 no-docstring-rgx = "^(_|test_|Test)"
