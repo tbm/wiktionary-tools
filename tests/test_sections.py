@@ -6,7 +6,7 @@
 Test kamusi.sections functions
 """
 
-from kamusi.sections import logical_lines
+from kamusi.sections import logical_lines, fix_blocks
 
 ENTRY = """\
 ===Etymology 1===
@@ -33,31 +33,36 @@ From {{ety|sw|x}}.
 """
 
 
-def scopes(text):
-    return [(line, context.scope) for line, context in logical_lines(text, "sw")]
+class TestLogicalLines:
+
+    def scopes(self, text):
+        return [(line, context.scope) for line, context in logical_lines(text, "sw")]
+
+    def test_round_trip(self):
+        assert "\n".join(l for l, _ in logical_lines(ENTRY, "sw")) == ENTRY
+
+    def test_scopes(self):
+        got = dict(self.scopes(ENTRY))
+        assert got["{{af|sw|m-|pika|-aji}}"] == "etymology"
+        assert got["{{sw-noun}}"] == "other"
+        assert got["# [[cook]]"] == "sense"
+        assert got["#: {{ux|sw|x}}"] == "example"
+        assert got["#* quote"] == "quotation"
+        assert got["* English: {{t|en|cook}}"] == "translation"
+        assert got["{{trans-top|cook}}"] == "other"
+        assert got["From {{ety|sw|x}}."] == "etymology"
+
+    def test_multiline_template_is_one_line(self):
+        lines = [l for l, _ in logical_lines(ENTRY, "sw")]
+        assert "{{col|sw\n|a\n|b\n}}" in lines
+
+    def test_pos_context(self):
+        context = dict(logical_lines(ENTRY, "sw"))
+        assert context["# [[cook]]"].pos == "Noun"
 
 
-def test_round_trip():
-    assert "\n".join(l for l, _ in logical_lines(ENTRY, "sw")) == ENTRY
+class TestFixBlocks:
 
-
-def test_scopes():
-    got = dict(scopes(ENTRY))
-    assert got["{{af|sw|m-|pika|-aji}}"] == "etymology"
-    assert got["{{sw-noun}}"] == "other"
-    assert got["# [[cook]]"] == "sense"
-    assert got["#: {{ux|sw|x}}"] == "example"
-    assert got["#* quote"] == "quotation"
-    assert got["* English: {{t|en|cook}}"] == "translation"
-    assert got["{{trans-top|cook}}"] == "other"
-    assert got["From {{ety|sw|x}}."] == "etymology"
-
-
-def test_multiline_template_is_one_line():
-    lines = [l for l, _ in logical_lines(ENTRY, "sw")]
-    assert "{{col|sw\n|a\n|b\n}}" in lines
-
-
-def test_pos_context():
-    context = dict(logical_lines(ENTRY, "sw"))
-    assert context["# [[cook]]"].pos == "Noun"
+    def test_fix_blocks_identity_roundtrips(self):
+        text = "===Etymology===\nFrom x\n\n===Noun===\n# s\n"
+        assert fix_blocks(text, "sw", "etymology", lambda b: b) == text

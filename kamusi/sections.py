@@ -11,6 +11,7 @@ __license__ = "GPL-3.0-or-later"
 
 import re
 from dataclasses import dataclass
+from itertools import groupby
 from typing import Iterator, Optional
 
 from kamusi.translations.parser import TRANS_TOP_RE, TRANS_BOTTOM_RE
@@ -142,4 +143,27 @@ def fix_scope(text, lang, scope, line_fix):
     out = []
     for line, context in logical_lines(text, lang):
         out.append(line_fix(line) if context.scope == scope else line)
+    return "\n".join(out)
+
+
+def fix_blocks(text, lang, scope, block_fix):
+    """
+    Apply block_fix(block: str) -> str to each run of consecutive
+    logical lines of the given scope.
+
+    The block is the logical lines joined, with no trailing newline.
+    block_fix may change, drop or add lines, but must return
+    the string unchanged when it doesn't recognize it.
+    """
+    out = []
+    pairs = list(logical_lines(text, lang))
+    for (in_scope, _heading), group in groupby(
+        pairs, key=lambda p: (p[1].scope == scope, p[1].heading)
+    ):
+        lines = [line for line, _ctx in group]
+        if in_scope:
+            new = block_fix("\n".join(lines))
+            out.extend(new.split("\n"))
+        else:
+            out.extend(lines)
     return "\n".join(out)
