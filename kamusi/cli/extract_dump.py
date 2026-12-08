@@ -38,7 +38,7 @@ def main(dump_file, lang, out_dir):
         out_dir,
         progress=lambda n: click.echo(f"Extracted {n} entries...", err=True),
     )
-    click.echo(f"Finished. Extracted {count} entries to {out}")
+    click.echo(f"Finished. Extracted {count} entries to {out_dir}")
 
 
 if __name__ == "__main__":
