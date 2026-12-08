@@ -46,8 +46,9 @@ def main(page):
     if not old_text:
         print(f"No page {page} for language {lang}")
         sys.exit(1)
-    new_text = fix_scope(old_text, "sw", "translation", fix_trans_non_standard_symbols)
-    new_text = fix_scope(old_text, "sw", "translation", fix_trans_line_spacing)
+    new_text = old_text
+    new_text = fix_scope(new_text, "sw", "translation", fix_trans_non_standard_symbols)
+    new_text = fix_scope(new_text, "sw", "translation", fix_trans_line_spacing)
     if old_text == new_text:
         print("No change")
         sys.exit(1)
