@@ -133,3 +133,13 @@ def _line_scope(line, section):
         if line.startswith("#") and not line.startswith("##"):
             return "sense"
     return "other"
+
+
+def fix_scope(text, lang, scope, line_fix):
+    """
+    Apply line_fix(line) to every logical line of the given scope.
+    """
+    out = []
+    for line, context in logical_lines(text, lang):
+        out.append(line_fix(line) if context.scope == scope else line)
+    return "\n".join(out)

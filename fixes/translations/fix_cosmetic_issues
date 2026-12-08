@@ -26,28 +26,8 @@ import click
 import pywikibot
 
 import kamusi
-
-RE_TRANS = re.compile(r"\*+:*\s*(?P<lang>[^:{]+)[:：]\s*(?P<def>[^\s].*)?")
-
-
-def fix_cosmetic_issues(entry):
-    """
-    Fix cosmetic issues in translations
-    """
-    in_trans = False
-    for line in entry.splitlines(keepends=True):
-        if line.startswith("{{trans-top"):
-            in_trans = True
-        elif line.startswith("{{checktrans-top"):
-            in_trans = True
-        elif line.startswith("{{trans-bottom") or not line.strip():
-            in_trans = False
-        elif in_trans:
-            match = RE_TRANS.search(line)
-            if match:
-                line = line.replace("}},{{", "}}, {{")
-                line = re.sub(r"([a-z])\s*:\s*\{\{", r"\1: {{", line)
-        yield line
+from kamusi.sections import fix_scope
+from kamusi.fixes.translations import fix_trans_line_spacing
 
 
 @click.command()
@@ -63,7 +43,7 @@ def main(page):
     if not old_text:
         print(f"No page {page} for language {lang}")
         sys.exit(1)
-    new_text = "".join(fix_cosmetic_issues(old_text))
+    new_text = fix_scope(old_text, "sw", "translation", fix_trans_line_spacing)
     if old_text == new_text:
         print("No change")
         sys.exit(1)
