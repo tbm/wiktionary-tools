@@ -295,3 +295,13 @@ class TestParseTranslations:
         line = parse_translations(DODECAHEDRON)[0].lines[0]
         assert isinstance(line, TranslationLine)
         assert line.raw.startswith("* Armenian")
+
+    def test_box_whitespace(self):
+        text = (
+            "{{ trans-top|first}}\n* French: {{t|fr|a}}\n{{ trans-bottom}}\n"
+            "{{trans-top |second}}\n* German: {{t|de|b}}\n{{trans-bottom }}\n"
+            "{{ trans-top |third}}\n* Swahili: {{t|sw|b}}\n{{ trans-bottom }}\n"
+        )
+        boxes = parse_translations(text)
+        assert [b.gloss for b in boxes] == ["first", "second", "third"]
+        assert [b.lines[0].language for b in boxes] == ["French", "German", "Swahili"]
