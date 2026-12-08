@@ -21,6 +21,7 @@ import pywikibot
 from pywikibot import pagegenerators
 
 import kamusi
+from kamusi.filenames import safe_filename
 
 
 def get_text(page, delay=20):
@@ -66,7 +67,7 @@ def download(lang, out_dir):
         prefix = kamusi.code_to_name(lang) + "/"
         title = page.title(with_ns=False).removeprefix(prefix)
         print(title)
-        outfile = out_dir / Path(title.replace("/", "_"))
+        outfile = out_dir / safe_filename(title)
         seen.add(outfile.name)
         remote_mtime = page.latest_revision.timestamp.posix_timestamp()
         if outfile.exists():

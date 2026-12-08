@@ -22,6 +22,7 @@ import click
 import mwxml
 
 import kamusi
+from kamusi.filenames import safe_filename
 
 
 @click.command()
@@ -78,12 +79,7 @@ def main(dump_file: Path, lang: str, out_dir: Path) -> None:
             if not entry:
                 continue
 
-            # Avoid interpreting a page title as a filesystem path
-            filename = page.title.replace("/", "_")
-            filename = filename.replace("\\", "_")
-            filename = filename.replace("\0", "_")
-
-            output_file = out_dir / filename
+            output_file = out_dir / safe_filename(page.title)
             output_file.write_text(entry + "\n", encoding="utf-8")
 
             # Stamp the file with the revision time instead of the current time
