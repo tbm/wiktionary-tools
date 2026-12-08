@@ -87,6 +87,8 @@ def parse_translations(
             if current:
                 boxes.append(current)
             current = None
+        elif current and line.strip() == "}}":  # ignore "multitrans" marker
+            pass
         elif current is not None:
             parsed = parse_line(line, parent)
             if parsed:

@@ -323,3 +323,11 @@ class TestParseTranslations:
         assert [b.gloss for b in boxes] == ["trans"]
         assert [b.lines[0].language for b in boxes] == ["French"]
         assert unparsed_lines == ["foo", "* bar"]
+
+    def test_box_unparsed_lines_multitrans(self):
+        text = "{{trans-top|trans}}{{multitrans|data=\nfoo\n}}\n{{ trans-bottom}}\n"
+        unparsed_lines = []
+        boxes = parse_translations(text, unparsed_lines=unparsed_lines)
+        assert [b.gloss for b in boxes] == ["trans"]
+        assert [b.lines for b in boxes] == [[]]
+        assert unparsed_lines == ["foo"]
