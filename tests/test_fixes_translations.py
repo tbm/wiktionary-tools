@@ -8,7 +8,10 @@ Tests for kamusi.fixes.translations functions
 
 import pytest
 
-from kamusi.fixes.translations import fix_trans_line_spacing
+from kamusi.fixes.translations import (
+    fix_trans_line_spacing,
+    fix_trans_non_standard_symbols,
+)
 
 
 # ----------------------------------------------------------------
@@ -31,3 +34,22 @@ class TestFixTransLineAddSpacing:
         Test fix_trans_line_spacing()
         """
         assert fix_trans_line_spacing(before) == after
+
+
+# ----------------------------------------------------------------
+# fix_trans_non_standard_symbols()
+# ----------------------------------------------------------------
+class TestFixNonStandardSymbols:
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            ("* Swahili： {{t|sw|mti}}", "* Swahili: {{t|sw|mti}}"),
+            ("* a: {{t|sw|foo}}， {{t|sw|bar}}", "* a: {{t|sw|foo}}, {{t|sw|bar}}"),
+            ("* a: {{t|sw|foo}}、 {{t|sw|bar}}", "* a: {{t|sw|foo}}, {{t|sw|bar}}"),
+        ],
+    )
+    def test_fix_trans_non_standard_symbols(self, before, after):
+        """
+        Test fix_trans_non_standard_symbols()
+        """
+        assert fix_trans_non_standard_symbols(before) == after

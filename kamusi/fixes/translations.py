@@ -22,3 +22,15 @@ def fix_trans_line_spacing(line):
     # Add whitespace after bullet point
     line = re.sub(r"^\*(\w)", r"* \1", line)
     return line
+
+
+def fix_trans_non_standard_symbols(line):
+    """
+    Replace non-standard symbols in a translation line
+    """
+    # Replace non-standard colon
+    line = re.sub(r"(\w+)：", r"\1:", line)
+    # Replace non-standard commas
+    line = re.sub(r"\}\}\s*\N{FULLWIDTH COMMA}", "}},", line)
+    line = re.sub(r"\}\}\s*\N{IDEOGRAPHIC COMMA}", "}},", line)
+    return line
