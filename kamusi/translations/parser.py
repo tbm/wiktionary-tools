@@ -65,7 +65,11 @@ def parse_line(line: str, parent: str | None) -> TranslationLine | None:
     return TranslationLine(m["lang"], level, parent if level > 1 else None, items, line)
 
 
-def parse_translations(text: str) -> list[TranslationBox]:
+def parse_translations(
+    text: str,
+    *,
+    unparsed_lines: list[str] | None = None,
+) -> list[TranslationBox]:
     """
     Parse all translation boxes
     """
@@ -89,6 +93,8 @@ def parse_translations(text: str) -> list[TranslationBox]:
                 if parsed.level == 1:
                     parent = parsed.language
                 current.lines.append(parsed)
+            elif unparsed_lines is not None:
+                unparsed_lines.append(line)
     if current:  # unclosed box at end of text
         boxes.append(current)
     return boxes
