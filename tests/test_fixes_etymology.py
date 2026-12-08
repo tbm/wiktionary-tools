@@ -8,7 +8,10 @@ Tests for kamusi.fixes.etymology functions
 
 import pytest
 
-from kamusi.fixes.etymology import fix_ety_remove_from
+from kamusi.fixes.etymology import (
+    fix_ety_remove_from,
+    fix_ety_double_period,
+)
 
 
 # ----------------------------------------------------------------
@@ -27,3 +30,31 @@ class TestFixEtyRemoveFrom:
         Test fix_ety_remove_from()
         """
         assert fix_ety_remove_from(before) == after
+
+
+# ----------------------------------------------------------------
+# fix_ety_double_period()
+# ----------------------------------------------------------------
+class TestEtyDoublePeriod:
+    def test_fix_ety_double_period(self):
+        """
+        Test fix_ety_double_period()
+        """
+        before = "From {{af|sw|...}}.. Cognate with {{cog|foo|bar}}."
+        after = "From {{af|sw|...}}. Cognate with {{cog|foo|bar}}."
+        assert fix_ety_double_period(before) == after
+
+    def test_ellipsis(self):
+        """
+        Test fix_ety_double_period()
+        """
+        before = "From unknown..."
+        assert fix_ety_double_period(before) == before
+
+    def test_dont_touch_template(self):
+        """
+        Test fix_ety_double_period()
+        """
+        before = "From {{af|sw|..}}."
+        after = "From {{af|sw|..}}."
+        assert fix_ety_double_period(before) == after
