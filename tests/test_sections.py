@@ -6,7 +6,7 @@
 Test kamusi.sections functions
 """
 
-from kamusi.sections import logical_lines, fix_blocks
+from kamusi.sections import logical_lines, fix_scope, fix_blocks
 
 ENTRY = """\
 ===Etymology 1===
@@ -59,6 +59,18 @@ class TestLogicalLines:
     def test_pos_context(self):
         context = dict(logical_lines(ENTRY, "sw"))
         assert context["# [[cook]]"].pos == "Noun"
+
+
+class TestFixScope:
+
+    def test_fix_scope_identity_roundtrips(self):
+        text = "===Etymology===\nFrom x\n\n===Noun===\n# s\n"
+        assert fix_scope(text, "sw", "etymology", lambda line: line) == text
+
+    def test_fix_scope_only_touches_scope(self):
+        text = "===Etymology===\nFrom x\n\n===Noun===\n# From x\n"
+        out = fix_scope(text, "sw", "etymology", lambda line: line.upper())
+        assert out == "===Etymology===\nFROM X\n\n===Noun===\n# From x\n"
 
 
 class TestFixBlocks:
