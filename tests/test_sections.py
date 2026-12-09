@@ -72,6 +72,11 @@ class TestFixScope:
         out = fix_scope(text, "sw", "etymology", lambda line: line.upper())
         assert out == "===Etymology===\nFROM X\n\n===Noun===\n# From x\n"
 
+    def test_fix_scope_multiple_scopes(self):
+        text = "===Etymology===\nFrom x\n\n===Noun===\n# From x\n"
+        out = fix_scope(text, "sw", {"etymology", "sense"}, lambda line: line.upper())
+        assert out == "===Etymology===\nFROM X\n\n===Noun===\n# FROM X\n"
+
 
 class TestFixBlocks:
 
