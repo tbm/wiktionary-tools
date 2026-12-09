@@ -24,6 +24,22 @@ def fix_ety_remove_from(line):
     return FROM_BOR_INH_RE.sub(r"\1", line)
 
 
+# "From" alone at the end of a line, repeated at the start of the next
+FROM_SPLIT_LEADING_RE = re.compile(r"^From[ \t]*\n[ \t]*[Ff]rom\b", re.M)
+
+# "}}, from" at the end of a line, repeated at the start of the next
+FROM_SPLIT_AFTER_COMMA_RE = re.compile(r"\}\},[ \t]*from[ \t]*\n[ \t]*[Ff]rom\b")
+
+
+def fix_ety_duplicate_from(block):
+    """
+    Remove a repeated "from" split across a line break.
+    """
+    block = FROM_SPLIT_LEADING_RE.sub("From", block)
+    block = FROM_SPLIT_AFTER_COMMA_RE.sub("}}, from", block)
+    return block
+
+
 def fix_ety_double_period(block):
     """
     Replace ".." with "." (an ellipsis "..." is left alone).

@@ -10,6 +10,7 @@ import pytest
 
 from kamusi.fixes.etymology import (
     fix_ety_remove_from,
+    fix_ety_duplicate_from,
     fix_ety_double_period,
 )
 
@@ -33,6 +34,31 @@ class TestFixEtyRemoveFrom:
 
 
 # ----------------------------------------------------------------
+# fix_ety_duplicate_from()
+# ----------------------------------------------------------------
+class TestFixEtyRemoveFrom:
+    @pytest.mark.parametrize(
+        "before, after",
+        [
+            ("From\nFrom {{af|id|...}}.", "From {{af|id|...}}."),
+            ("From\nfrom {{af|id|...}}.", "From {{af|id|...}}."),
+            (
+                "From {{af|id|...}}, from\nFrom {{compound|id|...}}.",
+                "From {{af|id|...}}, from {{compound|id|...}}.",
+            ),
+            (
+                "From {{af|id|...}}, from\nfrom {{compound|id|...}}.",
+                "From {{af|id|...}}, from {{compound|id|...}}.",
+            ),
+        ],
+    )
+    def test_fix_ety_duplicate_from(self, before, after):
+        """
+        Test fix_ety_duplicate_from()
+        """
+        assert fix_ety_duplicate_from(before) == after
+
+
 # fix_ety_double_period()
 # ----------------------------------------------------------------
 class TestEtyDoublePeriod:
